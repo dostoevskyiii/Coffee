@@ -1,0 +1,289 @@
+body {
+  font-family: "Lato", Arial, sans-serif;
+  margin: 0;
+  background-color: #1f1c1a;
+  color: #f3e6d3;
+  overflow-x: hidden;
+}
+
+/* ---------- Header ---------- */
+header {
+  background-image: url("images/coffee.jpg");
+  background-color: #3b2a20;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  text-align: center;
+  padding: 2rem 2rem 4rem;
+}
+
+header h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3rem;
+  margin: 0 0 0.5rem;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.tagline {
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  max-width: 500px;
+  margin: 0 auto;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Coffee rows ---------- */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 1rem;
+}
+
+.coffee {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.coffee.reverse {
+  flex-direction: row-reverse;
+}
+
+.photo {
+  flex: 1;
+  height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #4a3426;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coffee-info {
+  flex: 1;
+}
+
+.origin {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  color: #c8a27a;
+  margin: 0 0 0.5rem;
+}
+
+.coffee-info h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2rem;
+  margin: 0 0 1rem;
+  transition: color 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.coffee-info p {
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ---------- Facts section ---------- */
+.facts {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.facts h2 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.2rem;
+  text-align: center;
+  margin: 0 0 2rem;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.fact {
+  background-color: #2b2724;
+  border-left: 4px solid #c8a27a;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.fact h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: #c8a27a;
+  margin: 0 0 0.5rem;
+}
+
+.fact p {
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ---------- Footer (picture with "Made by") ---------- */
+footer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #151311;
+  background-image: url("images/coffeebg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+footer p {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.6vw, 1.1rem);
+  letter-spacing: 2px;
+  color: #f3e6d3;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------- Phones and small screens ---------- */
+@media (max-width: 700px) {
+  .coffee,
+  .coffee.reverse {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .photo {
+    width: 100%;
+    height: 240px;
+  }
+
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+
+/* ---------- Hover effects (work in every browser) ---------- */
+.photo:hover {
+  transform: scale(1.06) rotate(-1.5deg);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+  filter: brightness(1.2);
+}
+
+.coffee:hover h2 {
+  color: #c8a27a;
+  letter-spacing: 1px;
+}
+
+.fact:hover {
+  transform: translateY(-8px);
+  background-color: #38322d;
+  border-color: #f3e6d3;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Animations that respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Header text animates in when the page loads */
+  header h1 {
+    animation: drop-in 0.9s ease-out both;
+  }
+
+  .tagline {
+    animation: rise-in 0.9s ease-out 0.3s both;
+  }
+
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll animations (Chrome and Edge). Other browsers skip this
+     part and simply show everything normally. */
+  @supports (animation-timeline: view()) {
+
+    /* Coffee rows slide in from the left or right as you scroll */
+    .coffee {
+      animation: slide-from-left linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .coffee.reverse {
+      animation-name: slide-from-right;
+    }
+
+    /* Fact cards fade up as you scroll */
+    .fact {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    /* "Did You Know?" heading fades up too */
+    .facts h2 {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    /* Thin progress bar at the top that fills as you scroll down */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background-color: #c8a27a;
+      transform-origin: left;
+      z-index: 100;
+      animation: grow-bar linear both;
+      animation-timeline: scroll(root);
+    }
+
+    @keyframes slide-from-left {
+      from { opacity: 0; translate: -80px 0; }
+      to   { opacity: 1; translate: 0 0; }
+    }
+
+    @keyframes slide-from-right {
+      from { opacity: 0; translate: 80px 0; }
+      to   { opacity: 1; translate: 0 0; }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; translate: 0 50px; }
+      to   { opacity: 1; translate: 0 0; }
+    }
+
+    @keyframes grow-bar {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+  }
+}
